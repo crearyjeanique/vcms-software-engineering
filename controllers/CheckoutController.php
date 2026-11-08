@@ -73,7 +73,7 @@ class CheckoutController
 
         // All rules passed — write in a transaction
         $checkoutDate = date('Y-m-d');
-        $dueDate      = date('Y-m-d', strtotime($checkoutDate . ' +3 days'));
+        $dueDate      = date('Y-m-d', strtotime($checkoutDate . ' +7 days'));
 
         try {
             $this->pdo->beginTransaction();
