@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../config/config/db.php';
+
 require_once __DIR__ . '/../models/VideoCopy.php';
 require_once __DIR__ . '/../models/Rental.php';
 require_once __DIR__ . '/../models/Fee.php';
@@ -25,17 +25,24 @@ class ReturnController
 
     public function processReturn(int $rentalId, string $condition): array
     {
-        $rental = $this->rentals->findById($rentalId);
-        if ($rental === null) {
+        try {
+        $this->pdo->beginTransaction();
+        $lock=$this->pdo->prepare('SELECT * FROM rentals WHERE rental_id=? FOR UPDATE');
+        $lock->execute([$rentalId]);
+        $rental=$lock->fetch();
+        if (!$rental) {
+            $this->pdo->rollBack();
             return ['success' => false, 'message' => 'Rental not found.', 'fees' => []];
         }
 
-        if ($rental['status'] !== 'RENTED') {
+        if (!in_array($rental['status'], ['RENTED','OVERDUE'], true)) {
+            $this->pdo->rollBack();
             return ['success' => false, 'message' => 'That rental has already been returned.', 'fees' => []];
         }
 
         $condition = strtoupper($condition);
         if (!in_array($condition, ['EXCELLENT', 'GOOD', 'DAMAGED'], true)) {
+            $this->pdo->rollBack();
             return ['success' => false, 'message' => 'Invalid condition value.', 'fees' => []];
         }
 
@@ -43,12 +50,7 @@ class ReturnController
         $dueDate    = $rental['due_date'];
 
         // Late fee: $1.50 per day past the due date
-        $daysLate = 0;
-        if (strtotime($returnDate) > strtotime($dueDate)) {
-            $daysLate = (int) floor(
-                (strtotime($returnDate) - strtotime($dueDate)) / 86400
-            );
-        }
+        $daysLate = max(0, (int)(new DateTimeImmutable($dueDate))->diff(new DateTimeImmutable($returnDate))->format('%r%a'));
         $lateFee = $daysLate * self::LATE_FEE_PER_DAY;
 
         // Damage charge: flat $25.00
@@ -56,17 +58,15 @@ class ReturnController
 
         $total = $lateFee + $damageCharge;
 
-        try {
-            $this->pdo->beginTransaction();
 
             $this->rentals->markReturned($rentalId, $returnDate);
-            $this->copies->setAvailability((int) $rental['copy_id'], true);
+            $this->copies->setAvailability((int) $rental['copy_id'], $condition !== 'DAMAGED');
             $this->copies->updateCondition((int) $rental['copy_id'], $condition);
 
             $charged = [];
             if ($lateFee > 0) {
                 $this->fees->save($rentalId, $lateFee, 'LATE_FEE', $returnDate);
-                $charged[] = "Late fee (\${$daysLate} days): \$" . number_format($lateFee, 2);
+                $charged[] = "Late fee ({$daysLate} days): \$" . number_format($lateFee, 2);
             }
             if ($damageCharge > 0) {
                 $this->fees->save($rentalId, $damageCharge, 'DAMAGE_PENALTY', $returnDate);
@@ -75,7 +75,7 @@ class ReturnController
 
             $this->pdo->commit();
         } catch (Throwable $e) {
-            $this->pdo->rollBack();
+            if($this->pdo->inTransaction()) $this->pdo->rollBack();
             error_log($e->getMessage());
             return ['success' => false, 'message' => 'Return failed. Please try again.', 'fees' => []];
         }

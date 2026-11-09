@@ -1,0 +1,1 @@
+<?php if(!defined('VCMS_APP')){http_response_code(404);exit;} ?><section class="panel"><h1>Page not found</h1><a href="index.php">Return to catalog</a></section>

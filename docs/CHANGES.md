@@ -1,0 +1,53 @@
+# Changes relative to uploaded develop snapshot
+
+- Added: START_HERE.md
+- Added: assets/css/style.css
+- Added: assets/js/main.js
+- Added: assets/vendor/LICENSE
+- Added: assets/vendor/bootstrap.bundle.min.js
+- Added: assets/vendor/bootstrap.min.css
+- Modified: config/config/db.php
+- Modified: controllers/AuthController.php
+- Modified: controllers/CheckoutController.php
+- Modified: controllers/ReturnController.php
+- Added: docs/CHANGES.md
+- Added: docs/PULL_REQUEST.md
+- Added: docs/evidence/browser-results.json
+- Added: docs/evidence/php-tests.log
+- Added: docs/evidence/screenshots/admin-report.png
+- Added: docs/evidence/screenshots/catalog-desktop.png
+- Added: docs/evidence/screenshots/catalog-mobile.png
+- Added: docs/evidence/screenshots/checkout-success.png
+- Added: docs/evidence/screenshots/login-error.png
+- Added: docs/evidence/screenshots/return-fees.png
+- Added: docs/evidence/screenshots/returns-mobile.png
+- Added: index.php
+- Modified: models/Rental.php
+- Modified: models/User.php
+- Modified: seed.php
+- Added: sql/upgrade_frontend.sql
+- Modified: sql/vcms_db.sql
+- Modified: test_auth.php
+- Modified: test_checkout.php
+- Modified: test_db.php
+- Modified: test_return.php
+- Added: tests/browser-tests.cjs
+- Added: tests/query-timing.json
+- Added: tests/results.json
+- Added: tests/run.php
+- Added: views/catalog.php
+- Added: views/checkout.php
+- Added: views/dashboard.php
+- Added: views/footer.php
+- Added: views/forbidden.php
+- Added: views/header.php
+- Added: views/helpers.php
+- Added: views/history.php
+- Added: views/inventory.php
+- Added: views/login.php
+- Added: views/notfound.php
+- Added: views/profile.php
+- Added: views/rentals_table.php
+- Added: views/returns.php
+
+Backend and schema edits need teammate review before merging. The source ZIP had no AGENTS.md file. No work was pushed to GitHub.

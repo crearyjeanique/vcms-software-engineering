@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash VARCHAR(255) NOT NULL,
     role ENUM ('Club Member', 'Staff Personal', 'Staff On-Duty', 'System Administrator') NOT NULL DEFAULT 'Club Member',
     member_type VARCHAR(20) DEFAULT 'Standard',
+    employee_key VARCHAR(50) NULL,
     date_of_birth DATE NOT NULL
 ) ENGINE=InnoDB;
 
@@ -22,6 +23,7 @@ CREATE TABLE IF NOT EXISTS videos (
 CREATE TABLE IF NOT EXISTS video_copies (
     copy_id INT AUTO_INCREMENT PRIMARY KEY,
     video_id INT NOT NULL,
+    retired_at DATETIME NULL,
     is_available TINYINT(1) NOT NULL DEFAULT 1,
     `condition` ENUM ('EXCELLENT', 'GOOD', 'DAMAGED', 'GA') NOT NULL DEFAULT 'EXCELLENT',
     FOREIGN KEY (video_id) REFERENCES videos(video_id) ON DELETE RESTRICT ON UPDATE CASCADE
@@ -34,7 +36,7 @@ CREATE TABLE IF NOT EXISTS rentals (
     staff_id INT NOT NULL,
     checkout_date DATE NOT NULL,
     due_date DATE NOT NULL,
-    return_date DATE NOT NULL,
+    return_date DATE NULL,
     status ENUM ('RENTED', 'RETURNED', 'OVERDUE') NOT NULL DEFAULT 'RENTED',
     FOREIGN KEY (member_id) REFERENCES users(user_id) ON DELETE RESTRICT ON UPDATE CASCADE,
     FOREIGN KEY (copy_id) REFERENCES video_copies(copy_id) ON DELETE RESTRICT ON UPDATE CASCADE,
@@ -49,3 +51,4 @@ CREATE TABLE IF NOT EXISTS fees (
     date DATE NOT NULL,
     FOREIGN KEY (rental_id) REFERENCES rentals(rental_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS rental_approvals (rental_id INT PRIMARY KEY, authorizer_id INT NOT NULL, FOREIGN KEY(rental_id) REFERENCES rentals(rental_id), FOREIGN KEY(authorizer_id) REFERENCES users(user_id)) ENGINE=InnoDB;

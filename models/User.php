@@ -31,13 +31,13 @@ class User
     {
         $dob = new DateTime($dateOfBirth);
         $today = new DateTime();
-        return $today->diff($dob)->y;
+        return $dob > $today ? -1 : $today->diff($dob)->y;
     }
 
     public function countActiveRentals(int $userId): int
     {
         $sql = "SELECT COUNT(*) FROM rentals
-                WHERE member_id = :member_id AND status = 'RENTED'";
+                WHERE member_id = :member_id AND status IN ('RENTED','OVERDUE')";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([':member_id' => $userId]);
         return (int) $stmt->fetchColumn();

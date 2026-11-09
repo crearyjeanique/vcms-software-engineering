@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../config/config/db.php';
+
 require_once __DIR__ . '/../models/User.php';
 
 class AuthController
@@ -28,6 +28,7 @@ class AuthController
             session_start();
         }
 
+        session_regenerate_id(true);
         $_SESSION['user_id']   = (int) $user['user_id'];
         $_SESSION['username']  = $user['username'];
         $_SESSION['role']      = $user['role'];
