@@ -1,0 +1,1 @@
+<?php if(!defined('VCMS_APP')){http_response_code(404);exit;} ?><section class="panel"><h1>Access restricted</h1><p>Your account does not have permission to open this page.</p><a href="index.php">Return to catalog</a></section>

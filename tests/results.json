@@ -1,0 +1,298 @@
+[
+    {
+        "id": "UT01",
+        "objective": "Age on birthday",
+        "input": "2008-11-08",
+        "expected": 18,
+        "actual": 18,
+        "pass": true
+    },
+    {
+        "id": "UT02",
+        "objective": "Age before birthday",
+        "input": "18 years ago plus 1 day",
+        "expected": 17,
+        "actual": 17,
+        "pass": true
+    },
+    {
+        "id": "UT03",
+        "objective": "Reject future birth date",
+        "input": "tomorrow",
+        "expected": -1,
+        "actual": -1,
+        "pass": true
+    },
+    {
+        "id": "UT04",
+        "objective": "Reject invalid ID",
+        "input": "0",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "UT05",
+        "objective": "Reject invalid ID",
+        "input": "-1",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "UT06",
+        "objective": "Reject invalid ID",
+        "input": "1.5",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "UT07",
+        "objective": "Reject invalid ID",
+        "input": "abc",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "UT08",
+        "objective": "Reject invalid ID",
+        "input": "2147483648",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "UT09",
+        "objective": "Accept valid ID",
+        "input": "42",
+        "expected": 42,
+        "actual": 42,
+        "pass": true
+    },
+    {
+        "id": "UT10",
+        "objective": "Escape HTML",
+        "input": "<script>",
+        "expected": "&lt;script&gt;",
+        "actual": "&lt;script&gt;",
+        "pass": true
+    },
+    {
+        "id": "UT11",
+        "objective": "Staff personal has no counter access",
+        "input": "Staff Personal",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "UT12",
+        "objective": "On-duty has counter access",
+        "input": "Staff On-Duty",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT01",
+        "objective": "Valid checkout saves rental and due date",
+        "input": "member 1 \/ copy 1 \/ duty 3",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT02",
+        "objective": "Block unavailable copy",
+        "input": "copy 1 twice",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT03",
+        "objective": "Block underage borrower",
+        "input": "minor 5 \/ copy 2 minimum 18",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT04",
+        "objective": "Block personal staff processing",
+        "input": "processor 2",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT05",
+        "objective": "Block direct self-processing",
+        "input": "borrower 3 = processor 3",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT06",
+        "objective": "Block same employee across accounts",
+        "input": "borrower 2 \/ processor 6 \/ employee E1",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT07",
+        "objective": "Require second staff approval",
+        "input": "personal borrower 2 \/ no approver",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT08",
+        "objective": "Staff rental with independent approval",
+        "input": "borrower 2 \/ processor 3 \/ approver 4",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT09",
+        "objective": "Admin account cannot borrow",
+        "input": "borrower 4",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT10",
+        "objective": "Reject damaged checkout condition",
+        "input": "DAMAGED",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT11",
+        "objective": "On-time return updates state with zero fees",
+        "input": "rental for copy 1 \/ GOOD",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT12",
+        "objective": "Block double return",
+        "input": "copy 1 previous rental",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT13",
+        "objective": "Three-day late and damaged return",
+        "input": "due three days ago \/ DAMAGED",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT14",
+        "objective": "Reject damaged stock",
+        "input": "copy 4 after return",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT15",
+        "objective": "Member boundary five then reject sixth",
+        "input": "copies 5..10",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT16",
+        "objective": "Staff boundary ten then reject eleventh",
+        "input": "existing one plus copies 11..20",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT17",
+        "objective": "Rollback failed checkout",
+        "input": "missing member",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT18",
+        "objective": "Reject invalid return condition",
+        "input": "LOST",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT19",
+        "objective": "Return OVERDUE rental",
+        "input": "status OVERDUE",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT20",
+        "objective": "Correct password login",
+        "input": "member \/ DemoPass123!",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "IT21",
+        "objective": "Wrong password rejection",
+        "input": "member \/ wrong",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT22",
+        "objective": "SQL injection login rejection",
+        "input": "' OR 1=1 --",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT23",
+        "objective": "Unknown account rejection",
+        "input": "nobody",
+        "expected": false,
+        "actual": false,
+        "pass": true
+    },
+    {
+        "id": "IT24",
+        "objective": "Rollback after SQL write failure",
+        "input": "Injected copy-update failure",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    },
+    {
+        "id": "NF03",
+        "objective": "Database query latency",
+        "input": "100 prepared title searches",
+        "expected": true,
+        "actual": true,
+        "pass": true
+    }
+]

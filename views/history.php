@@ -1,0 +1,1 @@
+<?php if(!defined('VCMS_APP')){http_response_code(404);exit;} ?><p class="eyebrow">YOUR MEMBERSHIP</p><h1>My loans</h1><p class="text-secondary">Your rental history and assessed fees.</p><?php require __DIR__.'/rentals_table.php';?>

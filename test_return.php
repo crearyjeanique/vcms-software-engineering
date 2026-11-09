@@ -1,5 +1,9 @@
 <?php
+if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
+if(!str_ends_with(getenv('DB_NAME')?:'', '_test'))die('Use only a disposable _test database.');
 
+
+require_once __DIR__.'/config/config/db.php';
 require __DIR__ . '/controllers/CheckoutController.php';
 require __DIR__ . '/controllers/ReturnController.php';
 

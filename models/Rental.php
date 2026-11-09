@@ -22,7 +22,7 @@ class Rental
             ':staff_id'      => $staffId,
             ':checkout_date' => $checkoutDate,
             ':due_date'      => $dueDate,
-            ':return_date'   => $dueDate,
+            ':return_date'   => null,
         ]);
         return (int) $this->pdo->lastInsertId();
     }
@@ -39,7 +39,7 @@ class Rental
     public function findActiveForCopy(int $copyId): ?array
     {
         $sql = "SELECT * FROM rentals
-                WHERE copy_id = :copy_id AND status = 'RENTED'
+                WHERE copy_id = :copy_id AND status IN ('RENTED','OVERDUE')
                 ORDER BY rental_id DESC
                 LIMIT 1";
         $stmt = $this->pdo->prepare($sql);
