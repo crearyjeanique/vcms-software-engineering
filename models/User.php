@@ -42,6 +42,21 @@ class User
         $stmt->execute([':member_id' => $userId]);
         return (int) $stmt->fetchColumn();
     }
-}
 
-?>
+     public function createUser(string $username, string $password, string $fullName, string $dob, string $role, ?string $employeeKey = null): bool {
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO users (username, password_hash, date_of_birth, role, employee_key)
+                VALUES (:username, :password, :dob, :role, :employee_key, NOW())";
+
+                $stmt = $this->pdo->prepare($sql);
+                return $stmt->execute([
+                    ':username' => $username,
+                    ':password_hash' => $hashedPassword,
+                    ':full_name' => $fullName,
+                    ':dob' => $dob,
+                    ':role' => $role,
+                    ':employee_key' => $employeeKey
+                ]);
+     }
+  
+}

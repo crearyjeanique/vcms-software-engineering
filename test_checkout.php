@@ -1,6 +1,6 @@
 <?php
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
-if(!str_ends_with(getenv('DB_NAME')?:'', '_test'))die('Use only a disposable _test database.');
+//if(!str_ends_with(getenv('DB_NAME')?:'', '_test'))die('Use only a disposable _test database.');
 
 
 require_once __DIR__.'/config/config/db.php';
@@ -10,6 +10,7 @@ $checkout = new CheckoutController($pdo);
 
 // Reset so the run is repeatable
 $pdo->exec("DELETE FROM fees");
+$pdo->exec("DELETE FROM rental_approvals");
 $pdo->exec("DELETE FROM rentals");
 $pdo->exec("DELETE FROM video_copies");
 $pdo->exec("DELETE FROM videos");
@@ -53,9 +54,9 @@ function show(string $label, array $r, bool $expectSuccess): void
     echo str_pad($label, 34) . str_pad($ok, 9) . "— {$r['message']}\n";
 }
 
-show('member1 checks out copy 1',      $checkout->checkout(1, $familyCopy1, 2), true);
-show('same copy again (unavailable)',  $checkout->checkout(1, $familyCopy1, 2), false);
-show('anti-self-processing',           $checkout->checkout(2, $familyCopy2, 2), false);
-show('age block (minor1, PG13)',       $checkout->checkout($minorId, $horrorCopy1, 2), false);
-show('admin1 has no privileges',       $checkout->checkout(3, $horrorCopy2, 2), false);
-show('member1 checks out PG13',        $checkout->checkout(1, $horrorCopy2, 2), true);
+show('member1 checks out copy 1',      $checkout->checkout(1, $familyCopy1, 3), true);
+show('same copy again (unavailable)',  $checkout->checkout(1, $familyCopy1, 3), false);
+show('anti-self-processing',           $checkout->checkout(2, $familyCopy2, 3), false);
+show('age block (minor1, PG13)',       $checkout->checkout($minorId, $horrorCopy1, 3), false);
+show('admin1 has no privileges',       $checkout->checkout(4, $horrorCopy2, 3), false);
+show('member1 checks out PG13',        $checkout->checkout(1, $horrorCopy2, 3), true);

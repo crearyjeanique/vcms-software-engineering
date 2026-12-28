@@ -2,7 +2,7 @@
     {
         "id": "UT01",
         "objective": "Age on birthday",
-        "input": "2008-11-08",
+        "input": "2008-11-28",
         "expected": 18,
         "actual": 18,
         "pass": true

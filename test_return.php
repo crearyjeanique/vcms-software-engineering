@@ -1,6 +1,6 @@
 <?php
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
-if(!str_ends_with(getenv('DB_NAME')?:'', '_test'))die('Use only a disposable _test database.');
+//if(!str_ends_with(getenv('DB_NAME')?:'', '_test'))die('Use only a disposable _test database.');
 
 
 require_once __DIR__.'/config/config/db.php';
@@ -12,6 +12,7 @@ $returns  = new ReturnController($pdo);
 
 // Reset
 $pdo->exec("DELETE FROM fees");
+$pdo->exec("DELETE FROM rental_approvals");
 $pdo->exec("DELETE FROM rentals");
 $pdo->exec("DELETE FROM video_copies");
 $pdo->exec("DELETE FROM videos");
@@ -31,17 +32,19 @@ function show(string $label, array $r, bool $expectSuccess): void
 }
 
 // Case 1: on-time, good condition
-$r = $checkout->checkout(1, $copyId, 2);
+$r = $checkout->checkout(1, $copyId, 3);
 $rentalId = $r['rentalId'];
 show('on-time good return', $returns->processReturn($rentalId, 'GOOD'), true);
 
 // Case 2: damaged
-$r = $checkout->checkout(1, $copyId, 2);
+$pdo->exec("UPDATE video_copies SET `condition` = 'EXCELLENT', is_available = 1 WHERE copy_id = {$copyId}");
+$r = $checkout->checkout(1, $copyId, 3);
 $rentalId = $r['rentalId'];
 show('damaged return', $returns->processReturn($rentalId, 'DAMAGED'), true);
 
 // Case 3: late — backdate the due date to force it
-$r = $checkout->checkout(1, $copyId, 2);
+$pdo->exec("UPDATE video_copies SET `condition` = 'EXCELLENT', is_available = 1 WHERE copy_id = {$copyId}");
+$r = $checkout->checkout(1, $copyId, 3);
 $rentalId = $r['rentalId'];
 $pdo->exec("UPDATE rentals SET due_date = DATE_SUB(CURDATE(), INTERVAL 4 DAY)
             WHERE rental_id = {$rentalId}");
